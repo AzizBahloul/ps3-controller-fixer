@@ -1,0 +1,10 @@
+/* Minimal QSS for MVP */
+QMainWindow {
+  background: #f7f7f8;
+}
+QPushButton {
+  padding: 8px 14px;
+}
+QTextEdit {
+  background: #ffffff;
+}

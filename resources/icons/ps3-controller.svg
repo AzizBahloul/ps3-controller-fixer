@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- PS3 Controller Icon - Simplified Design -->
+  <defs>
+    <linearGradient id="controllerGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#4a5568;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#2d3748;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Controller body -->
+  <path d="M 20 45 Q 20 35 30 35 L 50 35 Q 55 25 64 25 Q 73 25 78 35 L 98 35 Q 108 35 108 45 L 108 75 Q 108 85 98 85 L 85 85 Q 83 95 75 95 L 53 95 Q 45 95 43 85 L 30 85 Q 20 85 20 75 Z" 
+        fill="url(#controllerGradient)" 
+        stroke="#1a202c" 
+        stroke-width="2"/>
+  
+  <!-- Left D-pad -->
+  <g transform="translate(35, 55)">
+    <rect x="-2" y="-8" width="4" height="16" fill="#374151" rx="1"/>
+    <rect x="-8" y="-2" width="16" height="4" fill="#374151" rx="1"/>
+  </g>
+  
+  <!-- Right buttons -->
+  <circle cx="85" cy="50" r="4" fill="#dc2626"/>
+  <circle cx="93" cy="58" r="4" fill="#2563eb"/>
+  <circle cx="85" cy="66" r="4" fill="#059669"/>
+  <circle cx="77" cy="58" r="4" fill="#d97706"/>
+  
+  <!-- Analog sticks -->
+  <circle cx="48" cy="70" r="7" fill="#4b5563" stroke="#1f2937" stroke-width="1.5"/>
+  <circle cx="80" cy="75" r="7" fill="#4b5563" stroke="#1f2937" stroke-width="1.5"/>
+  
+  <!-- Center button -->
+  <circle cx="64" cy="50" r="5" fill="#1f2937" stroke="#374151" stroke-width="1"/>
+  
+  <!-- L/R Triggers (top) -->
+  <rect x="25" y="30" width="15" height="6" rx="2" fill="#6b7280"/>
+  <rect x="88" y="30" width="15" height="6" rx="2" fill="#6b7280"/>
+  
+  <!-- Bluetooth symbol -->
+  <g transform="translate(64, 50) scale(0.4)">
+    <path d="M 0 -8 L 4 -4 L 0 0 L 4 4 L 0 8 L 0 -8 L 6 -2 L 0 0 L 6 2 L 0 8" 
+          fill="none" 
+          stroke="#3b82f6" 
+          stroke-width="1.5"
+          stroke-linecap="round"
+          stroke-linejoin="round"/>
+  </g>
+</svg>

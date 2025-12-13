@@ -1,0 +1,17 @@
+# PS3 Controller Fixer Dependencies
+
+# GUI Framework
+PyQt6>=6.4.0
+
+# AI Integration
+google-generativeai>=0.3.0
+
+# System utilities (usually pre-installed on Linux)
+# These are here for reference
+# - bluetoothctl (from bluez package - system)
+# - hciconfig (from bluez package - system)
+# - systemctl (from systemd - system)
+
+# Development/Testing
+pytest>=7.4.0
+pytest-qt>=4.2.0

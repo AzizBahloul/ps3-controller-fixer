@@ -1,0 +1,52 @@
+#!/usr/bin/env python3
+"""PS3 Controller Fixer Launcher - Auto-elevates with pkexec."""
+import os
+import sys
+import subprocess
+
+VENV_PYTHON = "/usr/local/lib/ps3-controller-fixer/venv/bin/python3"
+PYTHON_LAUNCHER = "/usr/local/lib/ps3-controller-fixer/ps3-controller-fixer-runner.py"
+
+
+def main() -> int:
+    """Launch the runner via pkexec if it exists."""
+    if not os.path.isfile(VENV_PYTHON):
+        print(f"Error: Bundled Python not found. Please reinstall: sudo bash install.sh", file=sys.stderr)
+        return 1
+    
+    if not os.path.isfile(PYTHON_LAUNCHER):
+        print(f"Error: Application files not found at {PYTHON_LAUNCHER}", file=sys.stderr)
+        return 1
+
+    env = os.environ.copy()
+    display = env.get("DISPLAY")
+    xauthority = env.get("XAUTHORITY")
+
+    command = [
+        "pkexec",
+        "--user",
+        "root",
+        "env"
+    ]
+
+    if display:
+        command.append(f"DISPLAY={display}")
+    if xauthority:
+        command.append(f"XAUTHORITY={xauthority}")
+
+    command.extend([VENV_PYTHON, PYTHON_LAUNCHER])
+    command.extend(sys.argv[1:])
+
+    try:
+        result = subprocess.run(command)
+        return result.returncode
+    except FileNotFoundError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 1
+    except Exception as exc:
+        print(f"Unexpected error while launching: {exc}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
