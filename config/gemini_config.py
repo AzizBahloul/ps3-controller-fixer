@@ -39,24 +39,44 @@ class GeminiConfig:
             return self._api_key
         
         # Try .env file in home directory first
-        env_file = Path.home() / \".ps3_controller_fixer\" / \".env\"
+        env_file = Path.home() / ".ps3_controller_fixer" / ".env"
         if env_file.exists():
             try:
-                api_key = env_file.read_text().strip()
-                if api_key and len(api_key) > 20:
-                    self._api_key = api_key
-                    return api_key
+                content = env_file.read_text().strip()
+                # Handle both formats: "KEY=value" and just "value"
+                if '=' in content:
+                    for line in content.split('\n'):
+                        if line.startswith('GEMINI_API_KEY='):
+                            api_key = line.split('=', 1)[1].strip()
+                            if api_key and len(api_key) > 20:
+                                self._api_key = api_key
+                                return api_key
+                else:
+                    # Just the key value
+                    if content and len(content) > 20:
+                        self._api_key = content
+                        return content
             except Exception:
                 pass
         
         # Try .env in installation directory
-        env_file = Path(\"/usr/local/lib/ps3-controller-fixer/.env\")
+        env_file = Path("/usr/local/lib/ps3-controller-fixer/.env")
         if env_file.exists():
             try:
-                api_key = env_file.read_text().strip()
-                if api_key and len(api_key) > 20:
-                    self._api_key = api_key
-                    return api_key
+                content = env_file.read_text().strip()
+                # Handle both formats: "KEY=value" and just "value"
+                if '=' in content:
+                    for line in content.split('\n'):
+                        if line.startswith('GEMINI_API_KEY='):
+                            api_key = line.split('=', 1)[1].strip()
+                            if api_key and len(api_key) > 20:
+                                self._api_key = api_key
+                                return api_key
+                else:
+                    # Just the key value
+                    if content and len(content) > 20:
+                        self._api_key = content
+                        return content
             except Exception:
                 pass
         

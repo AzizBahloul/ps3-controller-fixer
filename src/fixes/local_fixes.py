@@ -1,62 +1,42 @@
-"""Library of known PS3 controller Bluetooth fixes (MVP version)."""
+"""Library of known PS3 controller Bluetooth fixes.
+
+This module now delegates to advanced_fixes.py which implements community-tested,
+multi-step solutions that are version-aware and include proper verification steps.
+"""
 import subprocess
 import time
 from typing import Dict, Optional
 from src.utils.logger import logger
 from src.bluetooth.detector import get_controller_status
+from src.fixes.advanced_fixes import apply_advanced_fixes
 
 
 def apply_all_fixes() -> Dict[str, any]:
     """
-    Apply all MVP fixes in priority order.
+    Apply all fixes using advanced, community-tested multi-step approach.
+    
+    This replaces the old retry-based approach with intelligent, sequential
+    steps that include proper verification and fallback strategies.
     
     Returns:
         Dictionary with overall result
     """
-    logger.info("Starting fix application sequence (MVP - 3 core fixes)")
+    logger.info("Starting fix application with advanced community-tested methods")
     
-    fixes = [
-        restart_bluetooth_service,
-        reload_bluetooth_modules,
-        reset_bluetooth_adapter
-    ]
+    # Use new advanced fix strategy
+    result = apply_advanced_fixes()
     
-    results = []
-    
-    for fix_func in fixes:
-        logger.info(f"Applying fix: {fix_func.__name__}")
-        result = fix_func()
-        results.append(result)
-        
-        logger.log_fix_attempt(
-            fix_name=fix_func.__name__,
-            success=result['success'],
-            error=result.get('error')
-        )
-        
-        if result['applied'] and result['success']:
-            # Wait for system to stabilize
-            time.sleep(3)
-            
-            # Verify fix success
-            if verify_fix_success():
-                logger.info(f"Fix {fix_func.__name__} succeeded!")
-                return {
-                    'success': True,
-                    'applied_fix': fix_func.__name__,
-                    'results': results
-                }
-        
-        # Wait between fixes
-        time.sleep(2)
-    
-    logger.warning("All fixes attempted, none succeeded")
     return {
-        'success': False,
-        'applied_fix': None,
-        'results': results
+        'success': result.get('success', False),
+        'message': result.get('final_message'),
+        'steps_completed': result.get('steps_completed', []),
+        'failed_steps': result.get('failed_steps', [])
     }
 
+
+# =============================================================================
+# LEGACY FIXES (for backward compatibility and manual/direct invocation)
+# =============================================================================
 
 def restart_bluetooth_service() -> Dict[str, any]:
     """
@@ -74,12 +54,13 @@ def restart_bluetooth_service() -> Dict[str, any]:
             check=False
         )
         
-        logger.log_command_execution(
-            'systemctl restart bluetooth',
-            result.returncode,
-            result.stdout,
-            result.stderr
-        )
+        if hasattr(logger, 'log_command_execution'):
+            logger.log_command_execution(
+                'systemctl restart bluetooth',
+                result.returncode,
+                result.stdout,
+                result.stderr
+            )
         
         success = result.returncode == 0
         
@@ -131,12 +112,13 @@ def reload_bluetooth_modules() -> Dict[str, any]:
             check=False
         )
         
-        logger.log_command_execution(
-            'modprobe -r btusb && modprobe btusb',
-            result2.returncode,
-            result2.stdout,
-            result2.stderr
-        )
+        if hasattr(logger, 'log_command_execution'):
+            logger.log_command_execution(
+                'modprobe -r btusb && modprobe btusb',
+                result2.returncode,
+                result2.stdout,
+                result2.stderr
+            )
         
         success = result1.returncode == 0 and result2.returncode == 0
         
@@ -176,12 +158,13 @@ def reset_bluetooth_adapter() -> Dict[str, any]:
             check=False
         )
         
-        logger.log_command_execution(
-            'hciconfig hci0 reset',
-            result.returncode,
-            result.stdout,
-            result.stderr
-        )
+        if hasattr(logger, 'log_command_execution'):
+            logger.log_command_execution(
+                'hciconfig hci0 reset',
+                result.returncode,
+                result.stdout,
+                result.stderr
+            )
         
         success = result.returncode == 0
         

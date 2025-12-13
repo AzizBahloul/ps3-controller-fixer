@@ -74,7 +74,9 @@ def main():
         return exit_code
     
     except Exception as e:
-        logger.error(f"Fatal error: {e}", exc_info=True)
+        logger.error(f"Fatal error: {e}")
+        import traceback
+        traceback.print_exc()
         return 2
 
 
