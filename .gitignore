@@ -28,3 +28,4 @@ dist/
 # App runtime
 *.log
 .ps3_controller_fixer/
+.env
